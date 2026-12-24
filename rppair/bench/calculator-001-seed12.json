@@ -1,0 +1,80 @@
+{
+  "benchmark": "calculator-001",
+  "runs": 6,
+  "seed": 12,
+  "verified": 6,
+  "failed": 0,
+  "uncertain": 0,
+  "false_success": 0,
+  "retries": 0,
+  "cloud_ai_calls": 0,
+  "verified_rate": 1.0,
+  "results": [
+    {
+      "run": 1,
+      "task": "487 * 277",
+      "expected": "134899",
+      "retries": 0,
+      "observed": "134899",
+      "expression": "487×277",
+      "confidence": 1,
+      "status": "VERIFIED",
+      "seconds": 5.4
+    },
+    {
+      "run": 2,
+      "task": "543 - 684",
+      "expected": "-141",
+      "retries": 0,
+      "observed": "-141",
+      "expression": "543-684",
+      "confidence": 1,
+      "status": "VERIFIED",
+      "seconds": 5.1
+    },
+    {
+      "run": 3,
+      "task": "148 + 392",
+      "expected": "540",
+      "retries": 0,
+      "observed": "540",
+      "expression": "148+392",
+      "confidence": 1,
+      "status": "VERIFIED",
+      "seconds": 5.1
+    },
+    {
+      "run": 4,
+      "task": "385 - 496",
+      "expected": "-111",
+      "retries": 0,
+      "observed": "-111",
+      "expression": "385-496",
+      "confidence": 1,
+      "status": "VERIFIED",
+      "seconds": 5.1
+    },
+    {
+      "run": 5,
+      "task": "660 - 831",
+      "expected": "-171",
+      "retries": 0,
+      "observed": "-171",
+      "expression": "660-831",
+      "confidence": 1,
+      "status": "VERIFIED",
+      "seconds": 5.1
+    },
+    {
+      "run": 6,
+      "task": "709 * 887",
+      "expected": "628883",
+      "retries": 0,
+      "observed": "628883",
+      "expression": "709×887",
+      "confidence": 1,
+      "status": "VERIFIED",
+      "seconds": 5.1
+    }
+  ]
+}

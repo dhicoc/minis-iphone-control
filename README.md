@@ -1,4 +1,10 @@
-# Minis iPhone Control
+# Minis iPhone Control / MinisAgent
+
+**An on-device iOS agent that learns, acts, verifies, and recovers.**
+
+iCTRL 让 AI 能够操作 iPhone，MinisAgent 让 AI **学会如何可靠地完成** iPhone 上的任务：
+执行后独立验证结果，确认不了就报 `UNCERTAIN`，从不虚报成功。
+
 
 在同一台 iPhone 上，用 OpenMinis 启动系统计算器、查看屏幕、逐键输入 `123 + 456 =`，再截图确认 **579**。测试时没有电脑常驻。
 
@@ -27,6 +33,21 @@ python3 check_layout.py demo/result.png
 4. 再次截图，核对算式和结果。上图只保留了计算器画面。
 
 图像相似不保证前台应用身份，不能单独作为操作授权。仅在自己的设备上测试。请勿在 Issue 或提交中附上配对文件、私钥、完整设备日志或个人截图。
+
+## 进展：本机控制 + 自验证（2026-12-24）
+
+现在可以在 Minis 里**不用 iCTRL、不用电脑**完成整条链路：免线配对该 iPhone →
+经 Quantumult X 本地回环建用户态隧道 → 挂 DDI → 启动 App / 截图 / 点击 →
+OCR 读屏 → 独立计算 → 两次截图确认才报 VERIFIED。详见 [rppair/README.md](rppair/README.md)。
+
+计算器基准（`rppair/bench.py`）：20 次随机加减乘除全部 VERIFIED，0 错误成功，
+0 次云端 AI 调用；报告在 `rppair/bench/`。
+
+```
+VERIFIED   预期结果已由独立来源确认（算式回读 + Python 计算 + 第二张截图一致）
+FAILED     确认读到了不同的结果
+UNCERTAIN  读不清，不报成功
+```
 
 ## 后续计划
 
